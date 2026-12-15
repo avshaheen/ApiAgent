@@ -1,5 +1,7 @@
 # API Agent
 
+[![build](https://github.com/avshaheen/ApiAgent/actions/workflows/ci.yml/badge.svg)](https://github.com/avshaheen/ApiAgent/actions/workflows/ci.yml)
+
 An AI agent that **calls external APIs by itself**. You ask in plain English. The AI decides which tools it needs, the app calls the real APIs, and the AI answers using the results. Every step is shown under the answer.
 
 Same stack and same 3-project layout as your other projects. It needs **no pgvector and no embeddings**: this project is about **tool calling** (also called function calling).
