@@ -1,0 +1,12 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- DataAccess = EF Core DbContext, table configurations and migrations. -->
+  <ItemGroup>
+    <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ApiAgent.Domain\ApiAgent.Domain.csproj" />
+  </ItemGroup>
+
+</Project>

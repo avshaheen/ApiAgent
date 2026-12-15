@@ -1,0 +1,29 @@
+# Try the API without the frontend: in Visual Studio click "Send request" above each request.
+# Run the API first (F5). Replace @conversationId with an id returned by "Start a chat".
+
+@api = http://localhost:5110
+@conversationId = 00000000-0000-0000-0000-000000000000
+
+### Is everything running?
+GET {{api}}/api/health
+
+### The tools, exactly as the AI sees them (name, description, JSON schema of the parameters)
+GET {{api}}/api/tools
+
+### Start a chat (copy the "id" into @conversationId above)
+POST {{api}}/api/conversations
+
+### One tool
+POST {{api}}/api/conversations/{{conversationId}}/messages
+Content-Type: application/json
+
+{ "content": "What's the weather in Dubai right now?" }
+
+### Two tools, one after the other (country -> currency code -> conversion)
+POST {{api}}/api/conversations/{{conversationId}}/messages
+Content-Type: application/json
+
+{ "content": "I'm going to Japan. How much is 500 AED in their currency?" }
+
+### Read the chat: look at "toolCalls" in the assistant messages
+GET {{api}}/api/conversations/{{conversationId}}

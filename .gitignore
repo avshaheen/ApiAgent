@@ -1,0 +1,33 @@
+# ---- .NET / Visual Studio ----
+bin/
+obj/
+.vs/
+*.user
+*.suo
+*.rsuser
+TestResults/
+publish/
+
+# Runtime data
+App_Data/
+
+# Local overrides / secrets
+appsettings.*.local.json
+*.env
+
+# ---- Angular / Node ----
+node_modules/
+dist/
+out-tsc/
+.angular/
+npm-debug.log*
+
+# ---- Editors / OS ----
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
+.DS_Store
+
+# Your connection string with your password (copy appsettings.Development.example.json)
+appsettings.Development.json

@@ -1,0 +1,11 @@
+using System.ComponentModel.DataAnnotations;
+
+namespace ApiAgent.Application.Models.RequestModels;
+
+/// <summary>Body of POST api/conversations/{id}/messages.</summary>
+public class AskQuestionVM
+{
+    [Required]
+    [StringLength(4000, MinimumLength = 1)]
+    public string Content { get; set; } = string.Empty;
+}

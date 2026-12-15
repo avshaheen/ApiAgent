@@ -1,0 +1,5 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <!-- Domain = the database entities. No business services, no EF Core, no packages. -->
+
+</Project>

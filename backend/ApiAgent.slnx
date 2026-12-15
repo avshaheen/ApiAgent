@@ -1,0 +1,5 @@
+<Solution>
+  <Project Path="ApiAgent.Domain/ApiAgent.Domain.csproj" />
+  <Project Path="ApiAgent.DataAccess/ApiAgent.DataAccess.csproj" />
+  <Project Path="ApiAgent.Application/ApiAgent.Application.csproj" />
+</Solution>

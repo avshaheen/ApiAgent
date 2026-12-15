@@ -1,0 +1,70 @@
+<div class="layout">
+  <aside class="sidebar">
+    <button type="button" class="btn btn-primary" (click)="newChat()">+ New chat</button>
+
+    <nav class="conversation-list" aria-label="Conversations">
+      @for (conversation of conversations(); track conversation.id) {
+        <div class="conversation" [class.active]="conversation.id === activeId()">
+          <a [routerLink]="[]" [queryParams]="{ c: conversation.id }">
+            <span class="title">{{ conversation.title }}</span>
+            <span class="time muted">{{ formatRelative(conversation.updatedAt) }}</span>
+          </a>
+          <button type="button" class="btn-icon" title="Delete" aria-label="Delete" (click)="remove(conversation)">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M8 6V4h8v2M19 6l-1 14H6L5 6" /></svg>
+          </button>
+        </div>
+      } @empty {
+        <p class="muted empty">No conversations yet.</p>
+      }
+    </nav>
+  </aside>
+
+  <section class="chat">
+    <header class="chat-header">
+      <h2>{{ activeTitle() }}</h2>
+      <a routerLink="/tools" class="muted small">What can the agent do?</a>
+    </header>
+
+    <div class="messages" #scroller>
+      @if (messages().length === 0 && !sending()) {
+        <div class="welcome">
+          <h3>Ask about live data</h3>
+          <p class="muted">The agent decides which APIs to call (weather, exchange rates, countries, holidays, time), calls them, and answers with the results. Open “Used tools” under an answer to see every step.</p>
+          <div class="examples">
+            @for (example of examples; track example) {
+              <button type="button" class="btn btn-sm" (click)="useExample(example)">{{ example }}</button>
+            }
+          </div>
+        </div>
+      }
+
+      @for (message of messages(); track message.id) {
+        <article class="message" [class.user]="message.role === 'User'">
+          <div class="bubble">{{ message.content }}</div>
+          @if (message.toolCalls.length > 0) {
+            <app-tool-steps [calls]="message.toolCalls" />
+          }
+        </article>
+      }
+
+      @if (sending()) {
+        <article class="message">
+          <div class="bubble thinking"><span class="spinner"></span> Thinking and calling APIs…</div>
+        </article>
+      }
+    </div>
+
+    <form class="composer" (submit)="$event.preventDefault(); send()">
+      <textarea
+        rows="2"
+        [value]="draft()"
+        (input)="draft.set($any($event.target).value)"
+        (keydown)="onKeydown($event)"
+        placeholder="Ask about weather, currencies, countries, holidays…"
+        aria-label="Your question"
+        maxlength="4000"
+      ></textarea>
+      <button type="submit" class="btn btn-primary" [disabled]="!canSend()">Send</button>
+    </form>
+  </section>
+</div>
